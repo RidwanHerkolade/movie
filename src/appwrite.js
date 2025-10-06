@@ -1,6 +1,4 @@
 import { Client, Databases, ID, Query } from "appwrite";
-import { useAddContext } from "./Context/ContextProvider";
-
 const PROJECT_ID = import.meta.env.VITE_APPWRITE_PROJECT_ID;
 const DATABASE_ID = import.meta.env.VITE_APPWRITE_DATABASE_ID;
 const COLLECTION_ID = import.meta.env.VITE_APPWRITE_COLLECTION_ID;
@@ -44,7 +42,8 @@ export const getTrendingMovies = async () => {
  try {
   const result = await databases.listDocuments(DATABASE_ID, COLLECTION_ID, [
     Query.limit(5),
-    Query.orderDesc("count")
+    Query.orderDesc("$createdAt")
+
   ])
 
   return result.documents;

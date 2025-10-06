@@ -4,11 +4,13 @@ import AllMovies from './Component/Allmovies/AllMovies'
 import './App.css'
 function App() {
   return (
-     <main className='h-screen w-screen'>
-        <div className="bg-[url('bg.png')] bg-cover bg-center bg-no-repeat w-screen h-full">
+     <main className='h-screen'>
+      {/* <div className=''> */}
+        <div className="bg-[url('bg.png')] bg-cover bg-center bg-no-repeat p-[4rem]">
            <Hero/>
         </div>
         <AllMovies/>
+        {/* </div> */}
      </main>
   )
 }
